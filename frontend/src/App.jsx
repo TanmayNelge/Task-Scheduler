@@ -6,6 +6,7 @@ import JobForm from './components/JobForm';
 import JobTable from './components/JobTable';
 import { fetchMetrics, fetchJobs } from './services/api';
 import { useJobSocket } from './hooks/useJobSocket';
+import React from 'react';
 
 export default function App() {
   const [metrics, setMetrics] = useState({});
@@ -33,6 +34,7 @@ export default function App() {
   }, [refresh]);
 
   return (
+    <>
     <div className="min-h-screen bg-surface p-6 lg:p-10">
       <header className="flex items-center gap-3 mb-8">
         <div className="bg-accent/10 text-accent p-2.5 rounded-lg">
@@ -76,5 +78,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </>
   );
 }
