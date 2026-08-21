@@ -23,20 +23,20 @@ The system is built around a **producer–consumer architecture**:
 - A **React dashboard** shows live queue metrics, job progress, and history over Socket.IO, with toast notifications and manual retry/delete controls.
 
 ```
-┌─────────────┐      ┌──────────────┐      ┌────────────────┐
-│  React UI   │◄────►│  Express API  │─────►│  Redis (BullMQ) │
-│ (dashboard) │ REST/ │  (producer)   │      │     queue       │
-└─────────────┘ socket└──────────────┘      └────────┬────────┘
-                                                       │
+┌─────────────┐        ┌──────────────┐      ┌────────────────┐
+│  React UI   │◄────►  │  Express API │─────►│  Redis (BullMQ)│
+│ (dashboard) │ REST/  │  (producer)  │      │     queue      │
+└─────────────┘ socket └──────────────┘      └────────┬───────┘
+                                                      │
                                               ┌────────▼────────┐
-                                              │  Worker process  │
-                                              │   (consumer)     │
+                                              │  Worker process │
+                                              │   (consumer)    │
                                               └────────┬────────┘
                                                        │
                                               ┌────────▼────────┐
-                                              │    MongoDB       │
-                                              │  (audit log)     │
-                                              └──────────────────┘
+                                              │    MongoDB      │
+                                              │  (audit log)    │
+                                              └─────────────────┘
 ```
 
 ---
